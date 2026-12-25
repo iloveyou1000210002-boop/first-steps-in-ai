@@ -119,14 +119,10 @@ img, svg { display: block; max-width: 100%; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 18px; font-size: 18px; font-weight: 600; }
 
 /* 대표 소개 */
-.about { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 36px 64px; }
-.about-intro { flex: 1 1 320px; min-width: 0; }
-.about-intro h2 { margin-bottom: 20px; }
-.about-lead { max-width: 26em; font-size: 20px; line-height: 1.7; }
-.bio { flex: 1.5 1 420px; min-width: 0; border-bottom: 1px solid var(--line); }
-.bio > div { display: flex; flex-wrap: wrap; gap: 2px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
-.bio dt { flex: 0 0 76px; font-weight: 600; color: var(--green-text); }
-.bio dd { flex: 1 1 200px; }
+.section-compact { padding-top: clamp(40px, 4vw, 56px); padding-bottom: clamp(40px, 4vw, 56px); }
+.about { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 32px; }
+.section .about h2 { margin-bottom: 0; }
+.about p { font-size: 20px; font-weight: 600; color: var(--green-text); }
 
 /* 문의 */
 .contact { background: var(--green); color: #fff; }
@@ -145,7 +141,6 @@ img, svg { display: block; max-width: 100%; }
     .stair-icon { margin-bottom: 6px; }
     .stair-block { padding-top: 12px; font-size: 20px; }
     .stair-block span { writing-mode: vertical-rl; text-orientation: upright; }
-    .about-intro, .bio { flex-basis: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
