@@ -1,7 +1,7 @@
 // 실행: node --test
 const test = require('node:test');
 const assert = require('node:assert');
-const { parseBlog, parseVideos, handler } = require('../api/_feed.js');
+const { parseBlog, parseVideos, forVercel } = require('../api/_feed.js');
 
 const BLOG = `<rss><channel><title><![CDATA[블로그]]></title>
 <item><title><![CDATA[먼저 쓴 글]]></title><link><![CDATA[https://blog.naver.com/learnium/100?fromRss=true]]></link>
@@ -32,7 +32,7 @@ test('첫 주소가 안 되면 다음 주소를 쓰고, 모두 안 되면 502', 
     const run = async (urls) => {
         const out = { headers: {} };
         const res = { setHeader: (k, v) => { out.headers[k] = v; }, status: (c) => { out.code = c; return res; }, json: (b) => { out.body = b; } };
-        await handler(urls, parseVideos, 3)({}, res);
+        await forVercel({ urls, parse: parseVideos })({}, res);
         return out;
     };
     t.mock.method(globalThis, 'fetch', async (url) => (url === 'good'

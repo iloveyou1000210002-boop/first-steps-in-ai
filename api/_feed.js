@@ -80,23 +80,45 @@ async function read(url) {
 
 // 주소를 차례로 읽어 글이 나오는 첫 결과를 보낸다. 10분 동안은 저장해 둔 답을 쓴다.
 // 모두 실패하면 502를 보내고, 화면은 미리 넣어 둔 내용을 그대로 보여 준다.
-function handler(urls, parse, count) {
-    return async (req, res) => {
-        for (const url of urls) {
-            try {
-                const items = parse(await read(url), count);
-                if (items.length) {
-                    res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400');
-                    return res.status(200).json({ items });
-                }
-                console.error(`${url}: 읽었지만 글이 없음`);
-            } catch (error) {
-                console.error(`${url}: ${error.message}`);
-            }
+async function load({ urls, parse }) {
+    for (const url of urls) {
+        try {
+            const items = parse(await read(url), 3);
+            if (items.length) return { status: 200, cache: 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400', items };
+            console.error(`${url}: 읽었지만 글이 없음`);
+        } catch (error) {
+            console.error(`${url}: ${error.message}`);
         }
-        res.setHeader('Cache-Control', 'no-store');
-        return res.status(502).json({ items: [] });
+    }
+    return { status: 502, cache: 'no-store', items: [] };
+}
+
+const blog = { urls: ['https://rss.blog.naver.com/learnium.xml'], parse: parseBlog };
+
+// 앞의 주소는 쇼츠를 뺀 목록, 뒤는 앞의 것이 안 될 때 쓰는 채널 전체 목록이다.
+const news = {
+    urls: [
+        'https://www.youtube.com/feeds/videos.xml?playlist_id=UULFCHQq173PwZ8KrTSMiS9SFg',
+        'https://www.youtube.com/feeds/videos.xml?channel_id=UCCHQq173PwZ8KrTSMiS9SFg',
+    ],
+    parse: parseVideos,
+};
+
+// Vercel용
+function forVercel(feed) {
+    return async (req, res) => {
+        const { status, cache, items } = await load(feed);
+        res.setHeader('Cache-Control', cache);
+        res.status(status).json({ items });
     };
 }
 
-module.exports = { parseBlog, parseVideos, handler };
+// Netlify용
+function forNetlify(feed) {
+    return async () => {
+        const { status, cache, items } = await load(feed);
+        return Response.json({ items }, { status, headers: { 'Cache-Control': cache } });
+    };
+}
+
+module.exports = { parseBlog, parseVideos, load, blog, news, forVercel, forNetlify };
