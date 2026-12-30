@@ -136,6 +136,9 @@ img, svg { display: block; max-width: 100%; }
 
 /* 문의 */
 .contact { background: var(--green); color: #fff; }
+.contact .kakao-link { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; margin-bottom: 40px; padding: 12px 32px; background: var(--orange); color: var(--ink); font-size: 20px; font-weight: 600; text-decoration: none; }
+.contact .kakao-link:hover { background: var(--peach); }
+.contact a:focus-visible { outline-color: #fff; }
 .contact-list { display: flex; flex-wrap: wrap; gap: 32px 56px; }
 .contact-list > div { flex: 1 1 260px; min-width: 0; }
 .contact-list dt { margin-bottom: 6px; font-size: 16px; }
@@ -147,6 +150,7 @@ img, svg { display: block; max-width: 100%; }
     .stairs { --rise: 34px; margin-top: 0; }
 }
 @media (max-width: 700px) {
+    .contact .kakao-link { display: flex; }
     .hero { display: flex; flex-direction: column; }
     .doors { order: 1; flex-direction: column; }
     .door { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding-block: 14px; }
