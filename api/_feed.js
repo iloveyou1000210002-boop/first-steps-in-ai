@@ -82,10 +82,10 @@ async function read(url) {
 
 // 주소를 차례로 읽어 글이 나오는 첫 결과를 보낸다. 10분 동안은 저장해 둔 답을 쓴다.
 // 모두 실패하면 502를 보내고, 화면은 미리 넣어 둔 내용을 그대로 보여 준다.
-async function load({ urls, parse }) {
+async function load({ urls, parse, count = 3 }) {
     for (const url of urls) {
         try {
-            const items = parse(await read(url), 3);
+            const items = parse(await read(url), count);
             if (items.length) return { status: 200, cache: 'public, max-age=0, s-maxage=600, stale-while-revalidate=86400', items };
             console.error(`${url}: 읽었지만 글이 없음`);
         } catch (error) {
@@ -104,6 +104,7 @@ const news = {
         'https://www.youtube.com/feeds/videos.xml?channel_id=UCCHQq173PwZ8KrTSMiS9SFg',
     ],
     parse: parseVideos,
+    count: 1,
 };
 
 // Vercel용
