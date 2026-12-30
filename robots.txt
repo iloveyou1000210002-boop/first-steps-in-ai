@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://first-steps-in-ai.vercel.app/sitemap.xml
+Sitemap: https://learnium.kr/sitemap.xml
