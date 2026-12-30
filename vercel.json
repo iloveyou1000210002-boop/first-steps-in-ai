@@ -1,6 +1,12 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "first-steps-in-ai(-lfi4)?\\.vercel\\.app" }],
+      "destination": "https://learnium.kr/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "first-steps-in-ai(-lfi4)?\\.vercel\\.app" }],
       "destination": "https://learnium.kr/:path*",
