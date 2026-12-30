@@ -42,6 +42,8 @@ function blogImage(html) {
         const url = new URL(decode(src[1]));
         if (!url.hostname.endsWith('.pstatic.net')) return '';
         url.protocol = 'https:';
+        // s3은 가운데만 네모나게 자른 그림이라, 자르지 않은 w2로 바꾼다.
+        if (url.searchParams.get('type') === 's3') url.searchParams.set('type', 'w2');
         return url.href;
     } catch {
         return '';

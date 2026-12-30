@@ -17,7 +17,7 @@ test('블로그: 새 글부터, 꾸밈말을 지우고, 우리 블로그 글만'
     const items = parseBlog(BLOG, 3);
     assert.deepEqual(items.map((i) => i.url), ['https://blog.naver.com/learnium/200', 'https://blog.naver.com/learnium/100']);
     assert.equal(items[0].title, '"읽기" & 쓰기');
-    assert.equal(items[0].image, 'https://blogthumb.pstatic.net/a.jpg?type=s3');
+    assert.equal(items[0].image, 'https://blogthumb.pstatic.net/a.jpg?type=w2');
     assert.match(items[0].text, /본문 앞부분…$/);
     assert.equal(items[1].text, '짧은 글');
 });
